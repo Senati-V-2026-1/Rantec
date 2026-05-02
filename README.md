@@ -1,214 +1,151 @@
-# 🛒 Gestor de Ventas de Tecnología
-
+🛒 Rantec
 Proyecto Fullstack desarrollado con arquitectura modular (Backend + Frontend) para la gestión de productos, ventas y categorías.
 
----
+🚀 Estado del Proyecto
 
-# 🚀 Estado del Proyecto
+✅ Backend funcional
+✅ MongoDB conectado
+✅ Endpoint base activo
+✅ Módulo productos (GET, POST)
+⏳ Desarrollo en equipo en progreso
 
-* ✅ Backend funcional
-* ✅ MongoDB conectado
-* ✅ Endpoint base activo
-* ✅ Módulo productos (GET, POST)
-* ⏳ Desarrollo en equipo en progreso
 
----
+⚙️ Requisitos
 
-# ⚙️ Requisitos
+Node.js
+MongoDB (local)
+Git
+VS Code
 
-* Node.js
-* MongoDB (local)
-* Git
-* VS Code
 
----
-
-# 🧱 Instalación del Proyecto
-
-## 🔹 Clonar repositorio
-
-```bash
-git clone <URL_DEL_REPO>
+🧱 Instalación del Proyecto
+🔹 Clonar repositorio
+bashgit clone <URL_DEL_REPO>
 cd gestor_ventas_tecnologia
-```
 
----
-
-# 🖥️ Backend
-
-## 🔹 Instalación
-
-```bash
-cd backend
+🖥️ Backend
+🔹 Instalación
+bashcd backend
 npm install
-```
+🔹 Ejecutar servidor
+bashnpm run dev
+🔹 Endpoints disponibles
 
-## 🔹 Ejecutar servidor
+API base: http://localhost:4000/api
+Productos: http://localhost:4000/api/productos
+Ventas: http://localhost:4000/api/ventas
+Categorías: http://localhost:4000/api/categorias
 
-```bash
-npx nodemon src/server.js
-```
 
-## 🔹 Endpoints disponibles
-
-* API base:
-
-```
-http://localhost:4000/api
-```
-
-* Productos:
-
-```
-http://localhost:4000/api/productos
-```
-
----
-
-# 🌐 Frontend
-
-## 🔹 Instalación
-
-```bash
-cd frontend
+🌐 Frontend
+🔹 Instalación
+bashcd frontend
 npm install
-```
+🔹 Ejecutar
+bashnpm run dev
+🔹 URL
+http://localhost:5173
 
-## 🔹 Ejecutar
+🗄️ Base de Datos (MongoDB)
 
-```bash
-npm run dev
-```
+Ejecutar MongoDB localmente
+Conexión usada: mongodb://localhost:27017/ventas_tecnologia
 
-## 🔹 URL
 
-```
-http://localhost:3000
-```
+👥 Trabajo en Equipo (Tareas)
+👤 Danny (Líder + Backend — Productos)
 
----
+Supervisar estructura del proyecto
+Resolver conflictos de código
+Integrar todos los módulos
+Completar CRUD de productos (GET, POST, PUT, DELETE)
+Validaciones de productos
 
-# 🗄️ Base de Datos (MongoDB)
+👤 Melany (Backend — Ventas + Categorías)
 
-* Ejecutar MongoDB localmente
-* Conexión usada:
+Crear módulo ventas
+Relacionar productos con ventas
+Endpoints de ventas
+CRUD de categorías
+Relacionar productos con categorías
 
-```
-mongodb://localhost:27017/ventas_tecnologia
-```
+👤 Diego (Frontend — Líder UI)
 
----
+Estructura base del frontend
+Consumir API (/productos)
+Mostrar lista de productos
+Crear interfaz principal
 
-# 👥 Trabajo en Equipo (Tareas)
+👤 Kecni (Frontend — Componentes)
 
-## 👤 Danny (Líder / Integración)
+Apoyar a Diego con componentes de productos
+Crear componentes reutilizables
 
-* Supervisar estructura del proyecto
-* Validar endpoints
-* Integrar módulos (productos, ventas, etc.)
-* Resolver conflictos de código
+👤 Sayuri (Frontend — Formularios)
 
-## 👤 Kecni (Productos - Backend)
+Formularios de ventas
+Formularios de categorías
 
-* Completar CRUD de productos
+👤 Andrés (Frontend — Dashboard)
 
-  * GET
-  * POST
-  * PUT
-  * DELETE
-* Validaciones básicas
+Crear métricas básicas
+Mostrar resumen de ventas
+Gráficos y estadísticas
 
-## 👤 Sayuri (Ventas - Backend)
 
-* Crear módulo ventas
-* Relacionar productos con ventas
-* Endpoints de ventas
+📋 Checklist de Trabajo
+🔹 Backend
 
-## 👤 Melany (Categorías)
+ Levantar servidor
+ Conectar MongoDB
+ Probar /api
+ CRUD productos completo — Danny
+ CRUD ventas — Melany
+ CRUD categorías — Melany
 
-* CRUD de categorías
-* Relacionar productos con categorías
+🔹 Frontend
 
-## 👤 Andrés (Dashboard)
+ Ejecutar proyecto
+ Conectar con API — Diego
+ Mostrar lista de productos — Diego
+ Formularios de ventas y categorías — Sayuri
+ Componentes de productos — Kecni
+ Dashboard con métricas — Andrés
 
-* Crear métricas básicas
-* Mostrar resumen de ventas
+🔹 Equipo
 
-## 👤 Diego (Frontend)
+ No modificar estructura base
+ Trabajar en su módulo asignado
+ Usar ramas individuales
+ Hacer commits claros
 
-* Consumir API (`/productos`)
-* Mostrar lista de productos
-* Crear interfaz básica
 
----
+⚠️ Reglas del Proyecto
 
-# 📋 Checklist de Trabajo
+No romper endpoints existentes
+No cambiar nombres de carpetas
+Probar antes de hacer push
+Mantener código limpio
 
-## 🔹 Backend
 
-* [ ] Levantar servidor
-* [ ] Conectar MongoDB
-* [ ] Probar `/api`
-* [ ] Probar `/productos`
-* [ ] Crear producto (POST)
-
----
-
-## 🔹 Frontend
-
-* [ ] Ejecutar proyecto
-* [ ] Conectar con API
-* [ ] Mostrar productos
-
----
-
-## 🔹 Equipo
-
-* [ ] No modificar estructura base
-* [ ] Trabajar en su módulo asignado
-* [ ] Usar ramas individuales
-* [ ] Hacer commits claros
-
----
-
-# ⚠️ Reglas del Proyecto
-
-* No romper endpoints existentes
-* No cambiar nombres de carpetas
-* Probar antes de hacer push
-* Mantener código limpio
-
----
-
-# 🔥 Flujo de Trabajo Git
-
-## Rama principal de trabajo:
-
-```bash
-develop
-```
-
-## Crear rama personal:
-
-```bash
-git checkout develop
+🔥 Flujo de Trabajo Git
+Rama principal de trabajo: develop
+Crear rama personal:
+bashgit checkout develop
 git pull origin develop
 git checkout -b feature/nombre-modulo
-```
-
 Ejemplos:
+bashfeature/danny-productos
+feature/melany-ventas
+feature/melany-categorias
+feature/diego-frontend
+feature/kecni-componentes
+feature/sayuri-formularios
+feature/andres-dashboard
 
-```bash
-feature/productos
-feature/ventas
-feature/frontend
-```
+📌 Notas
 
----
-
-# 📌 Notas
-
-* El backend debe estar corriendo para que el frontend funcione
-* MongoDB se crea automáticamente al insertar datos
-
----
+El backend debe estar corriendo para que el frontend funcione
+MongoDB se crea automáticamente al insertar datos
+Frontend corre en el puerto 5173 (Vite + React)
+Backend corre en el puerto 4000 (Express)
