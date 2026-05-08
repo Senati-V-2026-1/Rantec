@@ -18,9 +18,15 @@ function Productos() {
   const cargarProductos = async () => {
     try {
       const res = await getProductos();
-      setProductos(res.data);
+      if (Array.isArray(res)) {
+        setProductos(res);
+      } else {
+        console.error("Los datos de productos no son un array:", res);
+        setProductos([]);
+      }
     } catch (err) {
       setError("Error al cargar productos");
+      setProductos([]);
     } finally {
       setLoading(false);
     }
@@ -29,9 +35,15 @@ function Productos() {
   const cargarCategorias = async () => {
     try {
       const res = await getCategorias();
-      setCategorias(res.data);
+      if (Array.isArray(res)) {
+        setCategorias(res);
+      } else {
+        console.error("Los datos de categorías no son un array:", res);
+        setCategorias([]);
+      }
     } catch (err) {
       console.error("Error al cargar categorías");
+      setCategorias([]);
     }
   };
 
@@ -126,7 +138,7 @@ function Productos() {
           <input placeholder="Stock" type="number" value={form.stock} onChange={(e) => setForm({ ...form, stock: e.target.value })} style={{ padding: "8px" }} />
           <select value={form.categoria} onChange={(e) => setForm({ ...form, categoria: e.target.value })} style={{ padding: "8px" }}>
             <option value="">Selecciona una categoría</option>
-            {categorias.map((c) => (
+            {Array.isArray(categorias) && categorias.map((c) => (
               <option key={c._id} value={c._id}>{c.nombre}</option>
             ))}
           </select>
@@ -151,7 +163,7 @@ function Productos() {
           </tr>
         </thead>
         <tbody>
-          {productos.map((p) => (
+          {Array.isArray(productos) && productos.map((p) => (
             <tr key={p._id} style={{ borderBottom: "1px solid #333" }}>
               <td style={{ padding: "12px" }}>{p.nombre}</td>
               <td style={{ padding: "12px" }}>{p.marca}</td>

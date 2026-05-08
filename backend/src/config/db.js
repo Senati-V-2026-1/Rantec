@@ -13,7 +13,7 @@ const connectDB = async () => {
   }
 
   mongoose.connection.on("disconnected", () => {
-    console.warn("⚠️ Mongoose se ha desconectado");
+    console.warn(" Mongoose se ha desconectado");
   });
 
   mongoose.connection.on("error", (err) => {
