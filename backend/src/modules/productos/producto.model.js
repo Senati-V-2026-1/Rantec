@@ -6,7 +6,9 @@ const productoSchema = new mongoose.Schema({
   marca: { type: String, trim: true },
   precio: { type: Number, required: true, min: 0 },
   stock: { type: Number, default: 0, min: 0 },
-  categoria: { type: String, trim: true },
+  categoria: {
+  type: mongoose.Schema.Types.ObjectId,
+  ref: "Categoria",},
   activo: { type: Boolean, default: true },
 }, {
   timestamps: true

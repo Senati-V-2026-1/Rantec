@@ -1,11 +1,11 @@
 const Venta = require("./venta.model");
 
 exports.obtenerTodas = async () => {
-  return await Venta.find();
+  return await Venta.find().populate("producto");
 };
 
 exports.obtenerPorId = async (id) => {
-  return await Venta.findById(id);
+  return await Venta.findById(id).populate("producto");
 };
 
 exports.crear = async (data) => {

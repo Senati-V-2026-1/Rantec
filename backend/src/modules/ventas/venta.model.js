@@ -2,10 +2,11 @@ const mongoose = require("mongoose");
 
 const ventaSchema = new mongoose.Schema(
   {
+
     producto: {
-      type: String,
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Producto",
       required: true,
-      trim: true,
     },
 
     cantidad: {
