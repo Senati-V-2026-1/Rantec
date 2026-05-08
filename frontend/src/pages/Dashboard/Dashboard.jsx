@@ -66,91 +66,100 @@ function Dashboard() {
 
   if (loading) {
     return (
-      <div>
-        <div>Cargando dashboard...</div>
+      <div className="loading">
+        <div className="loading-spinner"></div>
+        <p>Cargando dashboard...</p>
       </div>
     );
   }
 
   return (
-    <div>
+    <div className="dashboard">
       {/* Header */}
-      <div>
+      <div className="dashboard-welcome">
         <h1>Dashboard - Sistema POS</h1>
-        <p>Bienvenido, {usuario?.nombre || 'Usuario'}</p>
+        <p>Bienvenido de vuelta, {usuario?.nombre || 'Usuario'}</p>
       </div>
 
       {/* Error Alert */}
       {error && (
-        <div>
+        <div className="alert alert-error">
           <p>{error}</p>
-          <button onClick={() => setError("")}>Cerrar</button>
+          <button onClick={() => setError("")} className="btn btn-ghost btn-sm">
+            Cerrar
+          </button>
         </div>
       )}
 
       {/* Estadísticas Cards */}
-      <div>
+      <div className="dashboard-stats">
         {/* Ventas Totales */}
-        <div>
-          <h3>Ventas Totales</h3>
-          <p>{resumen.totalVentas}</p>
+        <div className="stat-card">
+          <div className="stat-card-title">Ventas Totales</div>
+          <div className="stat-card-value">{resumen.totalVentas}</div>
         </div>
 
         {/* Ingresos Totales */}
-        <div>
-          <h3>Ingresos Totales</h3>
-          <p>{formatCurrency(resumen.ingresosTotales)}</p>
+        <div className="stat-card">
+          <div className="stat-card-title">Ingresos Totales</div>
+          <div className="stat-card-value">{formatCurrency(resumen.ingresosTotales)}</div>
         </div>
 
         {/* Productos Registrados */}
-        <div>
-          <h3>Productos Registrados</h3>
-          <p>{resumen.totalProductos}</p>
+        <div className="stat-card">
+          <div className="stat-card-title">Productos Registrados</div>
+          <div className="stat-card-value">{resumen.totalProductos}</div>
         </div>
 
         {/* Stock Bajo */}
-        <div>
-          <h3>Stock Bajo</h3>
-          <p>{resumen.productosConStockBajo}</p>
-          <small>Menos de 10 unidades</small>
+        <div className="stat-card">
+          <div className="stat-card-title">Productos con Stock Bajo</div>
+          <div className="stat-card-value">{resumen.productosConStockBajo}</div>
+          <small style={{ color: 'var(--color-text-muted)', fontSize: '0.75rem' }}>
+            Menos de 10 unidades
+          </small>
         </div>
       </div>
 
       {/* Ventas Recientes */}
-      <div>
-        <h2>Últimas Ventas</h2>
+      <div className="card">
+        <div className="card-header">
+          <h2 className="card-title">Últimas Ventas</h2>
+        </div>
 
         {ventasRecientes.length === 0 ? (
-          <div>
+          <div className="loading">
             <p>No hay ventas registradas aún</p>
           </div>
         ) : (
-          <table border="1" cellPadding="10">
-            <thead>
-              <tr>
-                <th>Producto</th>
-                <th>Cantidad</th>
-                <th>Precio Unit.</th>
-                <th>Descuento</th>
-                <th>Total</th>
-                <th>Método Pago</th>
-                <th>Fecha</th>
-              </tr>
-            </thead>
-            <tbody>
-              {ventasRecientes.map((venta) => (
-                <tr key={venta._id}>
-                  <td>{venta.producto?.nombre || 'Producto no encontrado'}</td>
-                  <td>{venta.cantidad}</td>
-                  <td>{formatCurrency(venta.precio)}</td>
-                  <td>{venta.descuento || 0}%</td>
-                  <td>{formatCurrency(venta.total)}</td>
-                  <td>{venta.metodoPago}</td>
-                  <td>{formatDate(venta.createdAt)}</td>
+          <div className="table-container">
+            <table className="table">
+              <thead>
+                <tr>
+                  <th>Producto</th>
+                  <th>Cantidad</th>
+                  <th>Precio Unit.</th>
+                  <th>Descuento</th>
+                  <th>Total</th>
+                  <th>Método Pago</th>
+                  <th>Fecha</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {ventasRecientes.map((venta) => (
+                  <tr key={venta._id}>
+                    <td>{venta.producto?.nombre || 'Producto no encontrado'}</td>
+                    <td>{venta.cantidad}</td>
+                    <td>{formatCurrency(venta.precio)}</td>
+                    <td>{venta.descuento || 0}%</td>
+                    <td>{formatCurrency(venta.total)}</td>
+                    <td>{venta.metodoPago}</td>
+                    <td>{formatDate(venta.createdAt)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
     </div>

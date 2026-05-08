@@ -47,161 +47,268 @@ function Productos() {
     }
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    try {
-      if (editId) {
-        await updateProducto(editId, form);
-      } else {
-        await createProducto(form);
-      }
-      setForm(initialForm);
-      setEditId(null);
-      setShowForm(false);
-      cargarProductos();
-    } catch (err) {
-      alert("Error al guardar producto");
-    }
-  };
-
-  const handleEdit = (p) => {
-    setForm({ 
-      nombre: p.nombre, 
-      descripcion: p.descripcion || "", 
-      marca: p.marca || "", 
-      precio: p.precio, 
-      stock: p.stock, 
-      categoria: p.categoria?._id || p.categoria || "" 
-    });
-    setEditId(p._id);
-    setShowForm(true);
-  };
-
-  const handleDelete = async (id) => {
-    if (!window.confirm("¿Eliminar producto?")) return;
-    try {
-      await deleteProducto(id);
-      cargarProductos();
-    } catch (err) {
-      alert("Error al eliminar producto");
-    }
-  };
-
-  const handleToggleActivo = async (p) => {
-    if (usuario?.rol !== "admin") return;
-    try {
-      await updateProducto(p._id, { activo: !p.activo });
-      cargarProductos();
-    } catch (err) {
-      alert("Error al actualizar estado del producto");
-    }
-  };
-
   useEffect(() => {
     cargarProductos();
     cargarCategorias();
   }, []);
 
-  if (loading) return <p style={{ padding: "20px" }}>Cargando...</p>;
-  if (error) return <p style={{ padding: "20px", color: "red" }}>{error}</p>;
-
-  const btnStyle = {
-    background: "#444",
-    border: "none",
-    borderRadius: "3px",
-    padding: "5px 10px",
-    cursor: "pointer",
-    fontSize: "14px",
-    fontFamily: "sans-serif"
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setForm({
+      ...form,
+      [name]: value,
+    });
   };
 
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    if (!form.nombre.trim() || !form.precio || !form.stock) {
+      alert("Nombre, precio y stock son obligatorios");
+      return;
+    }
+
+    try {
+      if (editId) {
+        await updateProducto(editId, form);
+        alert("Producto actualizado correctamente");
+      } else {
+        await createProducto(form);
+        alert("Producto creado correctamente");
+      }
+
+      setForm(initialForm);
+      setEditId(null);
+      setShowForm(false);
+      cargarProductos();
+    } catch (error) {
+      console.error("Error:", error);
+      alert("Error al guardar producto: " + error.message);
+    }
+  };
+
+  const handleEdit = (producto) => {
+    setForm({
+      nombre: producto.nombre,
+      descripcion: producto.descripcion || "",
+      marca: producto.marca || "",
+      precio: producto.precio,
+      stock: producto.stock,
+      categoria: producto.categoria?._id || "",
+    });
+    setEditId(producto._id);
+    setShowForm(true);
+  };
+
+  const handleDelete = async (id) => {
+    if (!confirm("¿Estás seguro de eliminar este producto?")) return;
+
+    try {
+      await deleteProducto(id);
+      alert("Producto eliminado correctamente");
+      cargarProductos();
+    } catch (error) {
+      console.error("Error:", error);
+      alert("Error al eliminar producto: " + error.message);
+    }
+  };
+
+  const handleNewProducto = () => {
+    setForm(initialForm);
+    setEditId(null);
+    setShowForm(!showForm);
+  };
+
+  if (loading) {
+    return <div className="loading">Cargando productos...</div>;
+  }
+
   return (
-    <div style={{ padding: "20px" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "20px" }}>
-        <h2>Productos</h2>
-        {usuario?.rol === "admin" && (
-          <button 
-            onClick={() => { setShowForm(!showForm); setForm(initialForm); setEditId(null); }} 
-            style={{ padding: "8px 16px", background: "#4CAF50", color: "white", border: "none", borderRadius: "4px", cursor: "pointer" }}
-          >
-            {showForm ? "Cancelar" : "+ Nuevo Producto"}
-          </button>
-        )}
+    <div className="productos-page">
+      <div className="page-header">
+        <div>
+          <h1 className="page-title">Gestión de Productos</h1>
+          <p style={{ color: 'var(--color-text-muted)', margin: 0 }}>
+            Administra el inventario de productos de tu tienda.
+          </p>
+        </div>
+        <button
+          type="button"
+          className="btn btn-primary"
+          onClick={handleNewProducto}
+        >
+          {showForm ? "Cancelar" : "Nuevo producto"}
+        </button>
       </div>
 
-      {showForm && (
-        <form onSubmit={handleSubmit} style={{ background: "#222", padding: "20px", borderRadius: "8px", marginBottom: "20px", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
-          <h3 style={{ gridColumn: "1/-1" }}>{editId ? "Editar Producto" : "Nuevo Producto"}</h3>
-          <input placeholder="Nombre *" value={form.nombre} onChange={(e) => setForm({ ...form, nombre: e.target.value })} required style={{ padding: "8px" }} />
-          <input placeholder="Marca" value={form.marca} onChange={(e) => setForm({ ...form, marca: e.target.value })} style={{ padding: "8px" }} />
-          <input placeholder="Precio *" type="number" value={form.precio} onChange={(e) => setForm({ ...form, precio: e.target.value })} required style={{ padding: "8px" }} />
-          <input placeholder="Stock" type="number" value={form.stock} onChange={(e) => setForm({ ...form, stock: e.target.value })} style={{ padding: "8px" }} />
-          <select value={form.categoria} onChange={(e) => setForm({ ...form, categoria: e.target.value })} style={{ padding: "8px" }}>
-            <option value="">Selecciona una categoría</option>
-            {Array.isArray(categorias) && categorias.map((c) => (
-              <option key={c._id} value={c._id}>{c.nombre}</option>
-            ))}
-          </select>
-          <input placeholder="Descripción" value={form.descripcion} onChange={(e) => setForm({ ...form, descripcion: e.target.value })} style={{ padding: "8px" }} />
-          <button type="submit" style={{ gridColumn: "1/-1", padding: "10px", background: "#2196F3", color: "white", border: "none", borderRadius: "4px", cursor: "pointer" }}>
-            {editId ? "Actualizar" : "Guardar"}
-          </button>
-        </form>
-      )}
-
-      <table style={{ width: "100%", borderCollapse: "collapse", color: "#eee" }}>
-        <thead>
-          <tr style={{ borderBottom: "1px solid #444", textAlign: "left" }}>
-            <th style={{ padding: "12px" }}>Nombre</th>
-            <th style={{ padding: "12px" }}>Marca</th>
-            <th style={{ padding: "12px" }}>Precio</th>
-            <th style={{ padding: "12px" }}>Stock</th>
-            <th style={{ padding: "12px" }}>Categoría</th>
-            <th style={{ padding: "12px" }}>Activo</th>
-            {/* Sin texto de Acciones */}
-            {usuario?.rol === "admin" && <th></th>}
-          </tr>
-        </thead>
-        <tbody>
-          {Array.isArray(productos) && productos.map((p) => (
-            <tr key={p._id} style={{ borderBottom: "1px solid #333" }}>
-              <td style={{ padding: "12px" }}>{p.nombre}</td>
-              <td style={{ padding: "12px" }}>{p.marca}</td>
-              <td style={{ padding: "12px" }}>S/ {p.precio}</td>
-              <td style={{ padding: "12px" }}>{p.stock}</td>
-              <td style={{ padding: "12px" }}>{p.categoria?.nombre || p.categoria}</td>
-              <td style={{ padding: "12px", textAlign: "center" }}>
-                <input 
-                  type="checkbox" 
-                  checked={!!p.activo} 
-                  onChange={() => handleToggleActivo(p)} 
-                  disabled={usuario?.rol !== "admin"}
-                  style={{ cursor: usuario?.rol === "admin" ? "pointer" : "default", transform: "scale(1.5)" }}
-                  title={usuario?.rol === "admin" ? "Cambiar estado" : "Solo los admins pueden cambiar esto"}
+      <div className="productos-layout">
+        {showForm && (
+          <div className="productos-form-card">
+            <h3 className="productos-form-title">
+              {editId ? "Editar Producto" : "Crear Nuevo Producto"}
+            </h3>
+            <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-md)' }}>
+              <div className="form-group">
+                <label className="form-label">Nombre *</label>
+                <input
+                  type="text"
+                  name="nombre"
+                  className="form-input"
+                  placeholder="Nombre del producto"
+                  value={form.nombre}
+                  onChange={handleChange}
+                  required
                 />
-              </td>
-              
-              {usuario?.rol === "admin" && (
-                <td style={{ padding: "12px", display: "flex", gap: "8px", justifyContent: "flex-end" }}>
-                  <button 
-                    onClick={() => handleEdit(p)} 
-                    style={{ ...btnStyle, color: "#1e90ff" }}
-                  >
-                    Editar
-                  </button>
-                  <button 
-                    onClick={() => handleDelete(p._id)} 
-                    style={{ ...btnStyle, color: "#ff0000" }}
-                  >
-                    Eliminar
-                  </button>
-                </td>
-              )}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      {productos.length === 0 && <p style={{ marginTop: "20px" }}>No hay productos registrados.</p>}
+              </div>
+
+              <div className="form-group">
+                <label className="form-label">Descripción</label>
+                <textarea
+                  name="descripcion"
+                  className="form-textarea"
+                  placeholder="Descripción del producto"
+                  value={form.descripcion}
+                  onChange={handleChange}
+                  rows="3"
+                />
+              </div>
+
+              <div className="form-group">
+                <label className="form-label">Marca</label>
+                <input
+                  type="text"
+                  name="marca"
+                  className="form-input"
+                  placeholder="Marca del producto"
+                  value={form.marca}
+                  onChange={handleChange}
+                />
+              </div>
+
+              <div className="form-row">
+                <div className="form-group">
+                  <label className="form-label">Precio *</label>
+                  <input
+                    type="number"
+                    name="precio"
+                    className="form-input"
+                    placeholder="0.00"
+                    value={form.precio}
+                    onChange={handleChange}
+                    min="0"
+                    step="0.01"
+                    required
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label className="form-label">Stock *</label>
+                  <input
+                    type="number"
+                    name="stock"
+                    className="form-input"
+                    placeholder="0"
+                    value={form.stock}
+                    onChange={handleChange}
+                    min="0"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="form-group">
+                <label className="form-label">Categoría</label>
+                <select
+                  name="categoria"
+                  className="form-select"
+                  value={form.categoria}
+                  onChange={handleChange}
+                >
+                  <option value="">Sin categoría</option>
+                  {Array.isArray(categorias) && categorias.map((categoria) => (
+                    <option key={categoria._id} value={categoria._id}>
+                      {categoria.nombre}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <button type="submit" className="btn btn-success">
+                {editId ? "Actualizar Producto" : "Crear Producto"}
+              </button>
+            </form>
+          </div>
+        )}
+
+        <div className="productos-list">
+          <h3 style={{ marginBottom: 'var(--spacing-lg)', color: 'var(--color-text-primary)' }}>
+            Lista de Productos ({productos.length})
+          </h3>
+
+          {productos.length === 0 ? (
+            <div className="loading">
+              <p>No hay productos registrados</p>
+            </div>
+          ) : (
+            <div className="table-container">
+              <table className="table">
+                <thead>
+                  <tr>
+                    <th>Nombre</th>
+                    <th>Marca</th>
+                    <th>Precio</th>
+                    <th>Stock</th>
+                    <th>Categoría</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {productos.map((producto) => (
+                    <tr key={producto._id}>
+                      <td>
+                        <div>
+                          <strong>{producto.nombre}</strong>
+                          {producto.descripcion && (
+                            <div style={{ fontSize: '0.875rem', color: 'var(--color-text-muted)', marginTop: '2px' }}>
+                              {producto.descripcion.length > 50
+                                ? producto.descripcion.substring(0, 50) + "..."
+                                : producto.descripcion}
+                            </div>
+                          )}
+                        </div>
+                      </td>
+                      <td>{producto.marca || "-"}</td>
+                      <td>S/ {producto.precio ? producto.precio.toFixed(2) : '0.00'}</td>
+                      <td>
+                        <span className={producto.stock > 10 ? "stock-high" : producto.stock > 0 ? "stock-medium" : "stock-low"}>
+                          {producto.stock}
+                        </span>
+                      </td>
+                      <td>{producto.categoria?.nombre || "Sin categoría"}</td>
+                      <td>
+                        <div style={{ display: 'flex', gap: 'var(--spacing-sm)' }}>
+                          <button
+                            className="btn btn-sm btn-primary"
+                            onClick={() => handleEdit(producto)}
+                          >
+                            Editar
+                          </button>
+                          <button
+                            className="btn btn-sm btn-danger"
+                            onClick={() => handleDelete(producto._id)}
+                          >
+                            Eliminar
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      </div>
     </div>
   );
 }
