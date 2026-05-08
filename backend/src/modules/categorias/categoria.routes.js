@@ -13,9 +13,9 @@ router.get("/", controller.getCategorias);
 
 router.get("/:id", controller.getCategoriaById);
 
-router.post("/", verificarToken, controller.createCategoria);
+router.post("/", verificarToken, soloAdmin, controller.createCategoria);
 
-router.put("/:id", verificarToken, controller.updateCategoria);
+router.put("/:id", verificarToken, soloAdmin, controller.updateCategoria);
 
 router.delete(
   "/:id",

@@ -12,6 +12,7 @@ import {
 function Ventas() {
 
   const [ventas, setVentas] = useState([]);
+  const [showForm, setShowForm] = useState(false);
 
   const [productos, setProductos] = useState([]);
 
@@ -202,6 +203,7 @@ function Ventas() {
         estado: "Completada",
         vendedor: "",
       });
+      setShowForm(false);
 
       setProductoSeleccionadoInfo(null);
       setErrores({});
@@ -219,16 +221,46 @@ function Ventas() {
 
 
 
+  const handleNewVenta = () => {
+    setErrores({});
+    setFormData({
+      producto: "",
+      cantidad: "",
+      precio: "",
+      descuento: 0,
+      metodoPago: "Efectivo",
+      estado: "Completada",
+      vendedor: "",
+    });
+    setProductoSeleccionadoInfo(null);
+    setShowForm((prev) => !prev);
+  };
+
   return (
 
-    <div>
+    <div className="app-shell">
+      <div className="panel">
+        <div className="panel-header">
+          <div className="panel-header-spacer" />
+          <div className="panel-title-wrap">
+            <h2 className="text-white">Gestión de Ventas</h2>
+            <p className="text-muted mb-0">
+              Registra y revisa el historial de ventas de forma ordenada.
+            </p>
+          </div>
+          <button
+            type="button"
+            className="btn btn-primary btn-lg"
+            onClick={handleNewVenta}
+          >
+            {showForm ? "Cancelar" : "Nueva venta"}
+          </button>
+        </div>
 
-      <h2>Gestión de Ventas</h2>
+        {showForm && (
+          <form onSubmit={handleSubmit}>
 
-      {/* FORMULARIO */}
-      <form onSubmit={handleSubmit}>
-
-        <h4>Registrar Nueva Venta</h4>
+            <h4>Registrar Nueva Venta</h4>
 
         {/* PRODUCTOS */}
         <div>
@@ -353,6 +385,7 @@ function Ventas() {
         </button>
 
       </form>
+        )}
 
       <hr />
 
@@ -409,6 +442,7 @@ function Ventas() {
       )}
 
     </div>
+  </div>
 
   );
 

@@ -109,3 +109,120 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+
+.app-shell {
+  width: min(1180px, 100%);
+  margin: 24px auto;
+  padding: 0 18px 32px;
+  color: #e2e8f0;
+}
+
+.panel {
+  background: #0f172a;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 28px;
+  padding: 24px;
+  box-shadow: 0 30px 80px rgba(15, 23, 42, 0.35);
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.panel-header-spacer {
+  flex: 0 0 160px;
+  min-width: 160px;
+}
+
+.panel-title-wrap {
+  flex: 1;
+  text-align: center;
+}
+
+.card-dark {
+  background: #111827;
+  color: #e2e8f0;
+  border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.table-card {
+  min-height: 360px;
+}
+
+.table-card table {
+  color: #e2e8f0;
+}
+
+.table-card thead {
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.table-card tbody tr {
+  border-bottom: 1px solid rgba(148, 163, 184, 0.10);
+}
+
+.table-card tbody tr:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.form-control-dark,
+.form-select.form-control-dark,
+.form-control.form-control-dark {
+  background: #0f172a;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  color: #e2e8f0;
+}
+
+.form-control-dark:focus,
+.form-select.form-control-dark:focus {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-color: rgba(59, 130, 246, 0.7);
+  box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.18);
+}
+
+.text-white-50 {
+  color: #94a3b8 !important;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1080;
+  padding: 16px;
+}
+
+.modal-card {
+  width: min(520px, 100%);
+  background: #111827;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.modal-header,
+.modal-body,
+.modal-footer {
+  padding: 20px 24px;
+}
+
+.modal-title {
+  margin: 0;
+  color: #f8fafc;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
