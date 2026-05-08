@@ -1,11 +1,11 @@
 const Producto = require("./producto.model");
 
 exports.obtenerTodos = async () => {
-  return await Producto.find();
+  return await Producto.find().populate("categoria");
 };
 
 exports.obtenerPorId = async (id) => {
-  return await Producto.findById(id);
+  return await Producto.findById(id).populate("categoria");
 };
 
 exports.crear = async (data) => {
@@ -14,7 +14,10 @@ exports.crear = async (data) => {
 };
 
 exports.actualizar = async (id, data) => {
-  return await Producto.findByIdAndUpdate(id, data, { new: true, runValidators: true });
+  return await Producto.findByIdAndUpdate(id, data, {
+    new: true,
+    runValidators: true,
+  });
 };
 
 exports.eliminar = async (id) => {
