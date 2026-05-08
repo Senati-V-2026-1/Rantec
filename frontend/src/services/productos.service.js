@@ -1,7 +1,26 @@
 import api from "./api";
 
-export const getProductos = () => api.get("/productos");
-export const getProductoById = (id) => api.get(`/productos/${id}`);
-export const createProducto = (data) => api.post("/productos", data);
-export const updateProducto = (id, data) => api.put(`/productos/${id}`, data);
-export const deleteProducto = (id) => api.delete(`/productos/${id}`);
+export const getProductos = async () => {
+  const response = await api.get("/productos");
+  return response.data;
+};
+
+export const getProductoById = async (id) => {
+  const response = await api.get(`/productos/${id}`);
+  return response.data;
+};
+
+export const createProducto = async (data) => {
+  const response = await api.post("/productos", data);
+  return response.data;
+};
+
+export const updateProducto = async (id, data) => {
+  const response = await api.put(`/productos/${id}`, data);
+  return response.data;
+};
+
+export const deleteProducto = async (id) => {
+  const response = await api.delete(`/productos/${id}`);
+  return response.data;
+};

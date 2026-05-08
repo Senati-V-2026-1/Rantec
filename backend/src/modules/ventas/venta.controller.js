@@ -1,17 +1,17 @@
 const service = require("./venta.service");
 const { validarVenta } = require("./venta.validation");
 
-// GET todas
 exports.getVentas = async (req, res) => {
   try {
     const ventas = await service.obtenerTodas();
     res.json(ventas);
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    res.status(500).json({
+      error: error.message,
+    });
   }
 };
 
-// GET por ID
 exports.getVentaById = async (req, res) => {
   try {
     const venta = await service.obtenerPorId(req.params.id);
@@ -24,39 +24,63 @@ exports.getVentaById = async (req, res) => {
 
     res.json(venta);
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    res.status(500).json({
+      error: error.message,
+    });
   }
 };
 
-// POST
 exports.createVenta = async (req, res) => {
   try {
     const errores = validarVenta(req.body);
 
     if (errores.length > 0) {
-      return res.status(400).json({ errores });
+      return res.status(400).json({
+        errores,
+      });
     }
 
-    const venta = await service.crear(req.body);
+    const datosVenta = {
+      ...req.body,
 
-    res.status(201).json(venta);
+      total: req.body.cantidad * req.body.precio,
+    };
+
+    const venta = await service.crear(datosVenta);
+
+    res.status(201).json({
+      message: "Venta registrada correctamente",
+      venta,
+    });
   } catch (error) {
-    res.status(400).json({ error: error.message });
+    res.status(400).json({
+      error: error.message,
+    });
   }
 };
 
-// PUT
 exports.updateVenta = async (req, res) => {
   try {
     const errores = validarVenta(req.body, true);
 
     if (errores.length > 0) {
-      return res.status(400).json({ errores });
+      return res.status(400).json({
+        errores,
+      });
+    }
+
+    const datosActualizados = {
+      ...req.body,
+    };
+
+    if (req.body.cantidad && req.body.precio) {
+      datosActualizados.total =
+        req.body.cantidad * req.body.precio;
     }
 
     const venta = await service.actualizar(
       req.params.id,
-      req.body
+      datosActualizados
     );
 
     if (!venta) {
@@ -65,13 +89,17 @@ exports.updateVenta = async (req, res) => {
       });
     }
 
-    res.json(venta);
+    res.json({
+      message: "Venta actualizada correctamente",
+      venta,
+    });
   } catch (error) {
-    res.status(400).json({ error: error.message });
+    res.status(400).json({
+      error: error.message,
+    });
   }
 };
 
-// DELETE
 exports.deleteVenta = async (req, res) => {
   try {
     const venta = await service.eliminar(req.params.id);
@@ -86,6 +114,8 @@ exports.deleteVenta = async (req, res) => {
       message: "Venta eliminada correctamente",
     });
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    res.status(500).json({
+      error: error.message,
+    });
   }
 };
