@@ -1,21 +1,57 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 
 function Navbar() {
   const { usuario, logout } = useAuth();
+  const location = useLocation();
 
   return (
-    <nav style={{ background: "#333", padding: "10px 20px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-      <h2 style={{ color: "white", margin: 0 }}>Rantec</h2>
-      <ul style={{ listStyle: "none", display: "flex", gap: "20px", margin: 0 }}>
-        <li><Link to="/" style={{ color: "white" }}>Dashboard</Link></li>
-        <li><Link to="/productos" style={{ color: "white" }}>Productos</Link></li>
-        <li><Link to="/ventas" style={{ color: "white" }}>Ventas</Link></li>
-        <li><Link to="/categorias" style={{ color: "white" }}>Categorías</Link></li>
+    <nav className="navbar">
+      <h1 className="navbar-brand">
+        Rantec<span>.</span>
+      </h1>
+
+      <ul className="navbar-menu">
+        <li>
+          <Link
+            to="/"
+            className={`navbar-link ${location.pathname === '/' ? 'active' : ''}`}
+          >
+            Dashboard
+          </Link>
+        </li>
+        <li>
+          <Link
+            to="/productos"
+            className={`navbar-link ${location.pathname === '/productos' ? 'active' : ''}`}
+          >
+            Productos
+          </Link>
+        </li>
+        <li>
+          <Link
+            to="/ventas"
+            className={`navbar-link ${location.pathname === '/ventas' ? 'active' : ''}`}
+          >
+            Ventas
+          </Link>
+        </li>
+        <li>
+          <Link
+            to="/categorias"
+            className={`navbar-link ${location.pathname === '/categorias' ? 'active' : ''}`}
+          >
+            Categorías
+          </Link>
+        </li>
       </ul>
-      <span style={{ color: "white" }}>
-        {usuario?.nombre} — <button onClick={logout} style={{ cursor: "pointer" }}>Salir</button>
-      </span>
+
+      <div className="navbar-user">
+        <span className="navbar-user-name">{usuario?.nombre}</span>
+        <button onClick={logout} className="btn btn-ghost btn-sm">
+          Salir
+        </button>
+      </div>
     </nav>
   );
 }

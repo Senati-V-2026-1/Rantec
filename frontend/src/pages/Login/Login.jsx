@@ -25,34 +25,57 @@ function Login() {
   };
 
   return (
-    <div style={{ maxWidth: "400px", margin: "100px auto", padding: "20px" }}>
-      <h2>Rantec — Iniciar Sesión</h2>
-      {error && <p style={{ color: "red" }}>{error}</p>}
-      <form onSubmit={handleSubmit}>
-        <div style={{ marginBottom: "10px" }}>
-          <label>Email</label>
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-            style={{ display: "block", width: "100%", padding: "8px" }}
-          />
+    <div className="login-page">
+      <div className="login-container">
+        <div className="login-card">
+          <div className="login-header">
+            <h1 className="login-logo">
+              Rantec<span>.</span>
+            </h1>
+            <p className="login-subtitle">Sistema de Gestión Empresarial</p>
+          </div>
+
+          <form className="login-form" onSubmit={handleSubmit}>
+            {error && (
+              <div className="login-error">
+                {error}
+              </div>
+            )}
+
+            <div className="form-group">
+              <label className="form-label">Correo electrónico</label>
+              <input
+                type="email"
+                className="form-input"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="tu@email.com"
+                required
+              />
+            </div>
+
+            <div className="form-group">
+              <label className="form-label">Contraseña</label>
+              <input
+                type="password"
+                className="form-input"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••"
+                required
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="btn btn-primary btn-lg login-btn"
+              disabled={loading}
+            >
+              {loading ? "Iniciando sesión..." : "Iniciar Sesión"}
+            </button>
+          </form>
         </div>
-        <div style={{ marginBottom: "10px" }}>
-          <label>Password</label>
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-            style={{ display: "block", width: "100%", padding: "8px" }}
-          />
-        </div>
-        <button type="submit" disabled={loading} style={{ padding: "10px 20px" }}>
-          {loading ? "Cargando..." : "Ingresar"}
-        </button>
-      </form>
+      </div>
     </div>
   );
 }

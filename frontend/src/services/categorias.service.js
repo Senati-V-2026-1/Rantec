@@ -1,7 +1,10 @@
 import api from "./api";
 
-export const getCategorias = async () => {
-  const response = await api.get("/categorias");
+export const getCategorias = async ({ busqueda = "", estado = "todos" } = {}) => {
+  const params = {};
+  if (busqueda) params.busqueda = busqueda;
+  if (estado && estado !== "todos") params.estado = estado;
+  const response = await api.get("/categorias", { params });
   return response.data;
 };
 
